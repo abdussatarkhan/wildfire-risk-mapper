@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """
 Utility functions and shared helpers for Wildfire Spread Risk Mapper.
 Provides configuration loading, coordinate system transformations, spatial grid generation,
@@ -13,11 +15,21 @@ from typing import Dict, Any, Tuple, Optional, List, Union
 import yaml
 import numpy as np
 import pandas as pd
-import geopandas as gpd
+try:
+    import geopandas as gpd
+except ImportError:
+    gpd = None
+
 from shapely.geometry import box, Point, Polygon, LineString
-import rasterio
-from rasterio.transform import from_origin
-from rasterio.crs import CRS
+
+try:
+    import rasterio
+    from rasterio.transform import from_origin
+    from rasterio.crs import CRS
+except ImportError:
+    rasterio = None
+    from_origin = None
+    CRS = None
 
 
 def setup_logger(name: str = "wildfire_risk", log_level: int = logging.INFO) -> logging.Logger:
